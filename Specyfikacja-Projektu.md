@@ -20,6 +20,24 @@ Product Owner prowadzi backlog produktu i ustala jego priorytety, aby mieć pewn
 _Źródła,: https://www.atlassian.com/pl/agile/scrum/sprints, https://www.atlassian.com/pl/agile/scrum/backlogs, https://mfiles.pl/pl/index.php/Metodyka_SCRUM, https://www.atlassian.com/pl/agile/product-management_
 
 ## `Frontend`
+Celem zespołu Frontendu implementacja widzialnych funkcjonalności metodyki Scrum. Całość zrobiona w sposób przejrzysty i intuicyjny.
+
+### Elementy Frontendu związene ze Scrumem:
+Ogólna tabalica backlog
+Interfejs do tworzenia zadań:
+ * nadawanie zadań sobie i innym
+ * nadawanie priorytetów (krytyczne, pilne, ważne, neutralne)
+ * dodawanie typu zadania (bug, feature, 
+
+Panel dla scrum mastera do rozpoczęcia projektu:
+* tytuł projektu
+* dodanie członków zespołu
+* nadanie ról członkom zespołu
+
+W pózniejszych fazach tworzenie sprintów.
+* backlog sprintu
+* interfejs do tworzenia zadań
+* tworzenie sprintów w ramach czasowych
 
 ## `Backend Server`
 

@@ -42,6 +42,9 @@ Technologie testowe
 - unittest z biblioteki standardowej Python
 - GitHub Actions do automatyzacji
 
+Należy dążyć do jak najlepszego pokrycia kodu testami, ale bez zachodzenia na siebie nawzajem.
+Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będów krytycznych.
+
 ## `Baza danych`
 Może coś w tym stylu?  
 

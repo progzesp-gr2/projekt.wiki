@@ -1,10 +1,11 @@
 # Specyfikacja
 ## Cel projektu:
 Budujemy aplikację webową do zarządzania zadaniami dla zespołów pracujących w metodyce Scrum.
-System posiada podstawowe komponenty metodyki Scrum:
+System implemetuje podstawowe komponenty Scrum:
 - backlog 
 - sprint
 - przydzielanie zadań
+- tworzenie zespołu + podział na role
 
 ## Frontend
 

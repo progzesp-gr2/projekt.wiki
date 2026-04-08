@@ -27,12 +27,17 @@ Ogólna tabalica backlog
 Interfejs do tworzenia zadań:
  * nadawanie zadań sobie i innym
  * nadawanie priorytetów (krytyczne, pilne, ważne, neutralne)
- * dodawanie typu zadania (bug, feature, 
+ * dodawanie typu zadania (bug, feature, documentation, question)
 
 Panel dla scrum mastera do rozpoczęcia projektu:
 * tytuł projektu
 * dodanie członków zespołu
 * nadanie ról członkom zespołu
+
+Panel dla każdego z członków proejktu:
+* scrum master
+* product owner
+* programmer
 
 W pózniejszych fazach tworzenie sprintów.
 * backlog sprintu

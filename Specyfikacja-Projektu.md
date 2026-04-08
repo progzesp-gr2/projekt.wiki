@@ -28,6 +28,7 @@ Interfejs do tworzenia zadań:
  * nadawanie zadań sobie i innym
  * nadawanie priorytetów (krytyczne, pilne, ważne, neutralne)
  * dodawanie typu zadania (bug, feature, documentation, question)
+ * oznaczania zadań (wykonane, w toku)
 
 Panel dla scrum mastera do rozpoczęcia projektu:
 * tytuł projektu

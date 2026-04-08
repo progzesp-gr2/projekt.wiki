@@ -25,6 +25,23 @@ _Źródła,: https://www.atlassian.com/pl/agile/scrum/sprints, https://www.atlas
 
 ## `Testowanie`
 
+Celem testów jest zapewnienie, że system zgodnie z założeniami oraz wymaganiami. Testy mają potwierdzić m.in. poprawność logiki biznesowej, stabilność interfejsu użytkownika, bezpieczeństwo danych.
+
+Testy obejmują:
+
+- Testy jednostkowe (unit tests) — weryfikacja logiki biznesowej.
+- Testy integracyjne — sprawdzenie współdziałania modułów.
+- Testy end‑to‑end (E2E) — symulacja zachowań użytkownika w przeglądarce.
+- Testy wydajnościowe — ocena czasu odpowiedzi aplikacji i zachowania pod obciążeniem (opcjonalnie, zależnie od etapu projektu).
+- Testy bezpieczeństwa — podstawowa weryfikacja odporności na błędy autoryzacji, niepoprawne dane wejściowe i próby naruszenia integralności danych.
+    
+Technologie testowe
+
+- Narzędzia testowe wbudowane w Django
+- Selenium, używany do symulacji zachowania użytkownika w przeglądarce
+- unittest z biblioteki standardowej Python
+- GitHub Actions do automatyzacji
+
 ## `Baza danych`
 Może coś w tym stylu?  
 

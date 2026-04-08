@@ -1,19 +1,31 @@
-# Specyfikacja
-## Cel projektu:
+# `Specyfikacja Specyfikacja`
+## `Cel projektu:`
 Budujemy aplikację webową do zarządzania zadaniami dla zespołów pracujących w metodyce Scrum.
 System implemetuje podstawowe komponenty Scrum:
 - backlog 
 - sprint
-- przydzielanie zadań
+- przydzielanie/tworzenie zadań 
 - tworzenie zespołu + podział na role
 
-## Frontend
+### `Definicja pojęć`
+**Backlog** - lista zadań z określonym priorytetem, którą kierują się programiści przy podejmowaniu decyzji, co dostarczyć w następnej kolejności.
+Product Owner prowadzi backlog produktu i ustala jego priorytety, aby mieć pewność, że zespół skupi się na pracy o największej wartości i największym wpływie dla celów biznesowych. 
 
-## Backend Server  
+**Product owner** - porozumiewa zespół z klientem, zarząda backlogiem, ustawuając w nim priorytety i dodając tam funkcjonalności klienta.   Omawia cel planowanego sprintu i elementy backlogu, których realizacja zagwarantuje osiągnięcie celu sprintu. Product owner łączy w sobie kilka światów biznes, doświadczenia użytkownika i technologię.
 
-## Testowanie  
+**Sprint** - krótki, ograniczony czasowo okres, w którym zespoły koncentrują się na wykonaniu określonej ilości pracy. Ma jasno zdefiniowane cele, dobrze przygotowany backlog i realistyczne zobowiązania. Podczas sprintu wybierany jest tkz. backlog sprintu czyli podzbiór elementów wybranych do wykonania podczas konkretnego sprintu. Wybór odpowiednich elementów pracy do sprintu jest wspólnym wysiłkiem podejmowanym przez product ownera, scrum mastera i zespół tworzący oprogramowanie.
 
-## Baza danych  
+**Backlog sprintu** -  Backlog sprintu jest utworzony podczas planowania sprintu i przedstawia zobowiązania zespołu dotyczące danej iteracji. Elenety do wykonania wybierane są z backlogu głównego.
+
+_Źródła,: https://www.atlassian.com/pl/agile/scrum/sprints, https://www.atlassian.com/pl/agile/scrum/backlogs, https://mfiles.pl/pl/index.php/Metodyka_SCRUM, https://www.atlassian.com/pl/agile/product-management_
+
+## `Frontend`
+
+## `Backend Server`
+
+## `Testowanie`
+
+## `Baza danych`
 Może coś w tym stylu?  
 
 | typ         | Atrubut  | przykład |

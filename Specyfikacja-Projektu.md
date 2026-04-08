@@ -70,10 +70,96 @@ Należy dążyć do jak najlepszego pokrycia kodu testami, ale bez zachodzenia n
 Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będów krytycznych.
 
 ## `Baza danych`
-Może coś w tym stylu?  
+## `project`
 
-| typ         | Atrubut  | przykład |
-| -------     | -------- | -------  |
-| Primary Key | id       | 1        |
-| Varchar(16) | name     | Mike     |
+*Reprezentuje tworzony produkt. Projekt zawiera wiele epików, sprintów i zadań.*
+
+| Nazwa | Typ | Ograniczenia | Klucz obcy | Dodatkowe info |
+| --- | --- | --- | --- | --- |
+| `id` | INTEGER | `PRIMARY KEY AUTOINCREMENT` | - | - |
+| `name` | VARCHAR(255) | `NOT NULL` | - | - |
+| `key` | VARCHAR(10) | `NOT NULL`, `UNIQUE` | - | Unikalny identyfikator projektu |
+| `description` | TEXT | `NOT NULL` | - | - |
+| `owner_id` | INTEGER | `NULL` | `auth_user(id) ON DELETE SET NULL` | - |
+| `created_at` | DATETIME | `NOT NULL` | - | - |
+| `updated_at` | DATETIME | `NOT NULL` | - | - |
+
+## `sprint`
+
+*Reprezentuje iterację (zazwyczaj 1-4 tygodnie), podczas której realizowany jest określony zestaw zadań.*
+
+| Nazwa | Typ | Ograniczenia | Klucz obcy | Dodatkowe info |
+| --- | --- | --- | --- | --- |
+| `id` | INTEGER | `PRIMARY KEY AUTOINCREMENT` | - | - |
+| `name` | VARCHAR(255) | `NOT NULL` | - | - |
+| `project_id` | INTEGER | `NOT NULL` | `project(id) ON DELETE CASCADE` |- |
+| `goal` | TEXT | `NOT NULL` | - | - |
+| `start_date` | DATE | `NULL` | - | - |
+| `end_date` | DATE | `NULL` | - | - |
+| `status` | VARCHAR(20) | `NOT NULL` | - | PLANNED, ACTIVE, COMPLETED |
+
+## `epic`
+
+*Reprezentuje duży nakład pracy, który można podzielić na mniejsze zadania.*
+
+| Nazwa | Typ | Ograniczenia | Klucz obcy | Dodatkowe info |
+| --- | --- | --- | --- | --- |
+| `id` | INTEGER | `PRIMARY KEY AUTOINCREMENT` | - | -|
+| `name` | VARCHAR(255) | `NOT NULL` | - | - |
+| `description` | TEXT | `NOT NULL` | - | - |
+| `project_id` | INTEGER | `NOT NULL` | `project(id) ON DELETE CASCADE` | - |
+| `status` | VARCHAR(20) | `NOT NULL` | - | TODO, IN_PROGRESS, DONE |
+| `created_at` | DATETIME | `NOT NULL` | - | - |
+
+## `task`
+
+*Reprezentuje pojedynczą jednostkę pracy w Scrumie. Może to być historyjka użytkownika, błąd lub ogólne zadanie.*
+
+| Nazwa | Typ | Ograniczenia | Klucz obcy | Dodatkowe info |
+| --- | --- | --- | --- | --- |
+| `id` | INTEGER | `PRIMARY KEY AUTOINCREMENT` | - | - |
+| `title` | VARCHAR(255) | `NOT NULL` | - | - |
+| `description` | TEXT | `NOT NULL` | - | - |
+| `task_type` | VARCHAR(10) | `NOT NULL` | - | STORY, TASK, BUG |
+| `status` | VARCHAR(20) | `NOT NULL` | - | BACKLOG, TODO, IN_PROGRESS, IN_REVIEW, DONE |
+| `priority` | VARCHAR(10) | `NOT NULL` | - | LOW, MEDIUM, HIGH, CRITICAL |
+| `story_points` | INTEGER UNSIGNED | `NULL` | - | Szacowany wysiłek wymagany do wdrożenia tego zadania |
+| `project_id` | INTEGER | `NOT NULL` | `project(id) ON DELETE CASCADE` | - |
+| `epic_id` | INTEGER | `NULL` | `epic(id) ON DELETE SET NULL` | - |
+| `sprint_id` | INTEGER | `NULL` | `sprint(id) ON DELETE SET NULL` | - |
+| `assignee_id` | INTEGER | `NULL` | `auth_user(id) ON DELETE SET NULL` | - |
+| `reporter_id` | INTEGER | `NULL` | `auth_user(id) ON DELETE SET NULL` | - |
+| `created_at` | DATETIME | `NOT NULL` | - | - |
+| `updated_at` | DATETIME | `NOT NULL` | - | - |
+
+## `comment`
+
+*Reprezentuje dyskusji lub notatkę do konkretnego zadania.*
+
+| Nazwa | Typ | Ograniczenia | Klucz obcy | Dodatkowe info |
+| --- | --- | --- | --- | --- |
+| `id` | INTEGER | `PRIMARY KEY AUTOINCREMENT` | - | - |
+| `task_id` | INTEGER | `NOT NULL` | `task(id) ON DELETE CASCADE` | - |
+| `author_id` | INTEGER | `NOT NULL` | `auth_user(id) ON DELETE CASCADE` | - |
+| `content` | TEXT | `NOT NULL` | - | - |
+| `created_at` | DATETIME | `NOT NULL` | - | - |
+| `updated_at` | DATETIME | `NOT NULL` | - | - |
+
+## `auth_user` (wbudowana w Django)
+
+*Reprezentuje użytkownika systemu.*
+
+| Nazwa | Typ | Ograniczenia | Klucz obcy | Dodatkowe info |
+| --- | --- | --- | --- | --- |
+| `id` | INTEGER | `PRIMARY KEY AUTOINCREMENT` | - | - |
+| `password` | VARCHAR(128) | `NOT NULL` | - | - |
+| `last_login` | DATETIME | `NULL` | - | - |
+| `is_superuser` | BOOLEAN | `NOT NULL` | - | - |
+| `username` | VARCHAR(150) | `NOT NULL`, `UNIQUE` | - | - |
+| `first_name` | VARCHAR(150) | `NOT NULL` | - | - |
+| `last_name` | VARCHAR(150) | `NOT NULL` | - | - |
+| `email` | VARCHAR(254) | `NOT NULL` | - | - |
+| `is_staff` | BOOLEAN | `NOT NULL` | - | - |
+| `is_active` | BOOLEAN | `NOT NULL` | - | - |
+| `date_joined` | DATETIME | `NOT NULL` | - | - |
 

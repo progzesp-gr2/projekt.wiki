@@ -47,6 +47,59 @@ W pózniejszych fazach tworzenie sprintów.
 
 ## `Backend Server`
 
+
+Celem warstwy serwerowej (Backend) jest 
+*  zarządzanie logiką biznesową aplikacji, 
+*  zapewnienie integralności danych oraz dostarczanie bezpiecznego interfejsu komunikacyjnego (API) dla aplikacji frontendowej. 
+
+Serwer działa w architekturze "stateless" (bezstanowej).
+
+Technologie i Architektura:
+
+* Framework Bazowy: Python + Django.
+
+* API: Django REST Framework (DRF) wykorzystywany do budowy interfejsu wymiany danych.
+
+* Format Danych: Komunikacja z frontendem odbywa się wyłącznie za pomocą ustrukturyzowanego formatu JSON.
+
+* Architektura: Decoupled (rozdzielona) – backend i frontend to osobne, niezależne byty, co umożliwia łatwą skalowalność i ewentualne podpięcie aplikacji mobilnej w przyszłości.
+
+Główne Odpowiedzialności i Logika Biznesowa:
+
+1. Obsługa API (Endpoints):
+Serwer wystawia zestawy końcówek (tzw. endpointów) odpowiadających strukturze bazy danych, z wykorzystaniem standardowych metod HTTP (GET, POST, PUT/PATCH, DELETE):
+
+* /api/projects/ - zarządzanie projektami i ich zespołami.
+* /api/sprints/ - tworzenie i śledzenie iteracji czasowych.
+
+* /api/tasks/ - zarządzanie backlogiem oraz tablicą zadań.
+
+* /api/comments/ - asynchroniczne dodawanie dyskusji do zadań.
+
+2. Automatyzacja i Integralność:
+
+    Generowanie Identyfikatorów: Backend automatycznie generuje i przypisuje czytelne identyfikatory zadań na podstawie klucza projektu  
+    (np. połączenie project.key "WEB" z kolejnym numerem zadania daje identyfikator "WEB-12").
+
+    Zarządzanie Stanem: Serwer pilnuje logiki przejść – w danym projekcie może być aktywny tylko jeden sprint w tym samym czasie.
+
+    Kaskadowe Usuwanie: Zgodnie ze strukturą bazy danych, system dba o to, by usunięcie projektu powodowało usunięcie wszystkich przypisanych do niego sprintów, epików i zadań.
+
+3. Autoryzacja i Bezpieczeństwo:
+
+    Dostęp do API jest chroniony systemem autoryzacji.
+
+    Zaimplementowano kontrolę dostępu opartą na uprawnieniach (Permission Classes) – tylko przypisani członkowie projektu mogą modyfikować jego zasoby.
+
+    Ochrona przed popularnymi atakami internetowymi (wbudowane mechanizmy Django chroniące przed SQL Injection oraz CSRF).
+
+
+
+4. Zarządzanie Pozycją (Drag & Drop): ( da się to zrobić przy uzyciu biblioteki @hello-pangea/dnd (frontend) )
+Serwer udostępnia dedykowany mechanizm do błyskawicznej aktualizacji wybranego pola w bazie (np. statusu zadania po jego przeniesieniu do innej kolumny lub zmiany jego pozycji order_index w obrębie tablicy). Wymaga to minimalnego obciążenia sieci poprzez żądania typu PATCH
+
+
+
 ## `Testowanie`
 
 Celem testów jest zapewnienie, że system zgodnie z założeniami oraz wymaganiami. Testy mają potwierdzić m.in. poprawność logiki biznesowej, stabilność interfejsu użytkownika, bezpieczeństwo danych.

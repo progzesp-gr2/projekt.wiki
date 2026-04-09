@@ -173,7 +173,7 @@ Należy dążyć do jak najlepszego pokrycia kodu testami, ale bez zachodzenia n
 Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będów krytycznych.
 
 ## `Baza danych`
-## `project`
+### `project`
 
 *Reprezentuje tworzony produkt. Projekt zawiera wiele epików, sprintów i zadań.*
 
@@ -187,7 +187,7 @@ Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będ�
 | `created_at` | DATETIME | `NOT NULL` | - | - |
 | `updated_at` | DATETIME | `NOT NULL` | - | - |
 
-## `sprint`
+### `sprint`
 
 *Reprezentuje iterację (zazwyczaj 1-4 tygodnie), podczas której realizowany jest określony zestaw zadań.*
 
@@ -201,7 +201,7 @@ Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będ�
 | `end_date` | DATE | `NULL` | - | - |
 | `status` | VARCHAR(20) | `NOT NULL` | - | PLANNED, ACTIVE, COMPLETED |
 
-## `epic`
+### `epic`
 
 *Reprezentuje duży nakład pracy, który można podzielić na mniejsze zadania.*
 
@@ -214,7 +214,7 @@ Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będ�
 | `status` | VARCHAR(20) | `NOT NULL` | - | TODO, IN_PROGRESS, DONE |
 | `created_at` | DATETIME | `NOT NULL` | - | - |
 
-## `task`
+### `task`
 
 *Reprezentuje pojedynczą jednostkę pracy w Scrumie. Może to być historyjka użytkownika, błąd lub ogólne zadanie.*
 
@@ -235,7 +235,7 @@ Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będ�
 | `created_at` | DATETIME | `NOT NULL` | - | - |
 | `updated_at` | DATETIME | `NOT NULL` | - | - |
 
-## `comment`
+### `comment`
 
 *Reprezentuje dyskusji lub notatkę do konkretnego zadania.*
 
@@ -248,7 +248,7 @@ Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będ�
 | `created_at` | DATETIME | `NOT NULL` | - | - |
 | `updated_at` | DATETIME | `NOT NULL` | - | - |
 
-## `auth_user` (wbudowana w Django)
+### `auth_user` (wbudowana w Django)
 
 *Reprezentuje użytkownika systemu.*
 
@@ -265,4 +265,3 @@ Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będ�
 | `is_staff` | BOOLEAN | `NOT NULL` | - | - |
 | `is_active` | BOOLEAN | `NOT NULL` | - | - |
 | `date_joined` | DATETIME | `NOT NULL` | - | - |
-

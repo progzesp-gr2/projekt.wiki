@@ -22,13 +22,17 @@ _Źródła,: https://www.atlassian.com/pl/agile/scrum/sprints, https://www.atlas
 ## `Frontend`
 Celem zespołu Frontendu implementacja widzialnych funkcjonalności metodyki Scrum. Całość zrobiona w sposób przejrzysty i intuicyjny.
 
+- Framework: **React**
+- Stylizacja: **Tailwind CSS**
+- Komunikacja z backendem: **REST**
+
 ### Elementy Frontendu związene ze Scrumem:
 Ogólna tabalica backlog
 Interfejs do tworzenia zadań:
  * nadawanie zadań sobie i innym
  * nadawanie priorytetów (krytyczne, pilne, ważne, neutralne)
  * dodawanie typu zadania (bug, feature, documentation, question)
- * oznaczania zadań (wykonane, w toku)
+ * oznaczania zadań (do zrobienia, w trakcie, ukończone)
 
 Panel dla scrum mastera do rozpoczęcia projektu:
 * tytuł projektu
@@ -44,6 +48,52 @@ W pózniejszych fazach tworzenie sprintów.
 * backlog sprintu
 * interfejs do tworzenia zadań
 * tworzenie sprintów w ramach czasowych
+
+### Szczegółowy opis frontendu
+
+Interfejs został zaprojektowany w modelu jednostronicowym, zapewniając płynne przejścia między kluczowymi modułami systemu.
+- Widok Główny: Centralny punkt operacyjny zespołu. Wykorzystuje tablicę kanbanową do wizualizacji stanu prac w bieżącym Sprincie.
+- Widok Backlogu: Lista priorytetyzowana zadań, służąca do planowania długoterminowego i zarządzania zakresem projektu.
+- Panel Administracyjny: Moduł konfiguracji zespołu, przypisywania ról (Scrum Master, Product Owner, Programmer) oraz definiowania ram czasowych projektu.
+
+**Wizualizacja Przepływu (Workflow):**
+- Podział na trzy kolumny stanów: Do zrobienia, W trakcie, Ukończone.
+- Implementacja mechanizmu drag & drop do zmiany statusu zadań.
+
+**Inteligentne Filtrowanie:**
+- Wyszukiwarka tekstowa przeszukująca tytuły i opisy.
+- Filtry kategoryczne: priorytet (Niski, Średni, Wysoki) oraz typ (Bug, Feature, itp.).
+- Personalizacja widoku: przełącznik „Tylko moje zadania”, ułatwiający pracę programistom w dużych zespołach.
+
+**Personalizacja ról**
+
+Interfejs dostosowuje się do roli użytkownika:
+- Scrum Master: Dostęp do przycisków administracyjnych, zarządzania członkami i usuwania projektów.
+- Product Owner: Pełna edycja priorytetów w backlogu i akceptacja zadań w kolumnie "Ukończone".
+- Programmer: Podstawowa edycja zadań i zmiana ich statusów w obrębie tablicy.
+
+**Panel logowania**
+
+Za pomocą e-maila i hasła.
+
+**Walidacja i komunikacja błędów**
+
+- Formularze posiadają walidację po stronie klienta (np. blokada wysyłki przy pustym tytule).
+- Błędy zwrócone z API są wyświetlane użytkownikowi w formie czytelnych komunikatów.
+
+### Wstępna wizualizacja frontendu
+
+#### Główny panel aplikacji
+
+<img alt="image" src="https://github.com/user-attachments/assets/8813b133-4201-4968-9ad5-3124ff459fac" />
+
+#### Dodawanie zadań
+
+<img width="502" height="711" alt="image" src="https://github.com/user-attachments/assets/98cc71d8-55b4-4f44-b15b-829caf069ee9" />
+
+#### Panel administracyjny
+
+<img alt="image" src="https://github.com/user-attachments/assets/f6108305-002c-47b3-91a7-111d613306fb" />
 
 ## `Backend Server`
 

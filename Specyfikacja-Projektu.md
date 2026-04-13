@@ -215,7 +215,6 @@ Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będ�
 | `priority` | VARCHAR(10) | `NOT NULL` | - | LOW, MEDIUM, HIGH, CRITICAL |
 | `story_points` | INTEGER UNSIGNED | `NULL` | - | Szacowany wysiłek wymagany do wdrożenia tego zadania |
 | `project_id` | INTEGER | `NOT NULL` | `project(id) ON DELETE CASCADE` | - |
-| `epic_id` | INTEGER | `NULL` | `epic(id) ON DELETE SET NULL` | - |
 | `sprint_id` | INTEGER | `NULL` | `sprint(id) ON DELETE SET NULL` | - |
 | `assignee_id` | INTEGER | `NULL` | `auth_user(id) ON DELETE SET NULL` | - |
 | `reporter_id` | INTEGER | `NULL` | `auth_user(id) ON DELETE SET NULL` | - |

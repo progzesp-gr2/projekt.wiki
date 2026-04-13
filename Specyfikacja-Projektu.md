@@ -201,19 +201,6 @@ Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będ�
 | `end_date` | DATE | `NULL` | - | - |
 | `status` | VARCHAR(20) | `NOT NULL` | - | PLANNED, ACTIVE, COMPLETED |
 
-### `epic`
-
-*Reprezentuje duży nakład pracy, który można podzielić na mniejsze zadania.*
-
-| Nazwa | Typ | Ograniczenia | Klucz obcy | Dodatkowe info |
-| --- | --- | --- | --- | --- |
-| `id` | INTEGER | `PRIMARY KEY AUTOINCREMENT` | - | -|
-| `name` | VARCHAR(255) | `NOT NULL` | - | - |
-| `description` | TEXT | `NOT NULL` | - | - |
-| `project_id` | INTEGER | `NOT NULL` | `project(id) ON DELETE CASCADE` | - |
-| `status` | VARCHAR(20) | `NOT NULL` | - | TODO, IN_PROGRESS, DONE |
-| `created_at` | DATETIME | `NOT NULL` | - | - |
-
 ### `task`
 
 *Reprezentuje pojedynczą jednostkę pracy w Scrumie. Może to być historyjka użytkownika, błąd lub ogólne zadanie.*
@@ -232,19 +219,6 @@ Testy muszą przechodzić automatycznie w środowisku CI, bez regresji ani będ�
 | `sprint_id` | INTEGER | `NULL` | `sprint(id) ON DELETE SET NULL` | - |
 | `assignee_id` | INTEGER | `NULL` | `auth_user(id) ON DELETE SET NULL` | - |
 | `reporter_id` | INTEGER | `NULL` | `auth_user(id) ON DELETE SET NULL` | - |
-| `created_at` | DATETIME | `NOT NULL` | - | - |
-| `updated_at` | DATETIME | `NOT NULL` | - | - |
-
-### `comment`
-
-*Reprezentuje dyskusji lub notatkę do konkretnego zadania.*
-
-| Nazwa | Typ | Ograniczenia | Klucz obcy | Dodatkowe info |
-| --- | --- | --- | --- | --- |
-| `id` | INTEGER | `PRIMARY KEY AUTOINCREMENT` | - | - |
-| `task_id` | INTEGER | `NOT NULL` | `task(id) ON DELETE CASCADE` | - |
-| `author_id` | INTEGER | `NOT NULL` | `auth_user(id) ON DELETE CASCADE` | - |
-| `content` | TEXT | `NOT NULL` | - | - |
 | `created_at` | DATETIME | `NOT NULL` | - | - |
 | `updated_at` | DATETIME | `NOT NULL` | - | - |
 

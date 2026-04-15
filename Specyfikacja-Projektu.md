@@ -128,27 +128,27 @@ Główne Odpowiedzialności i Logika Biznesowa:
 1. Obsługa API (Endpoints):
 Serwer wystawia zestawy końcówek (tzw. endpointów) odpowiadających strukturze bazy danych, z wykorzystaniem standardowych metod HTTP (GET, POST, PUT/PATCH, DELETE):
 
-** Auth **
+**Auth**
 * POST /api/auth/login
 * POST /api/auth/register
 * GET /api/auth/me
 
-** Tasks **
+**Tasks**
 * GET /api/tasks/
 * POST /api/tasks/
 * PATCH /api/tasks/{id}
 * DELETE /api/tasks/{id} (opcjonalnie)
 
-** Sprints **
+**Sprints**
 * GET /api/sprints/
 * POST /api/sprints/
 
-** Projects **
+**Projects**
 * GET /api/projects/
 * POST /api/projects/
 
 
-3. Autoryzacja i Bezpieczeństwo:
+2. Autoryzacja i Bezpieczeństwo:
 
     Dostęp do API jest chroniony systemem autoryzacji.
 
@@ -158,7 +158,7 @@ Serwer wystawia zestawy końcówek (tzw. endpointów) odpowiadających strukturz
 
 
 
-4. Zarządzanie Pozycją (Drag & Drop): ( da się to zrobić przy uzyciu biblioteki @hello-pangea/dnd (frontend) )
+3. Zarządzanie Pozycją (Drag & Drop): ( da się to zrobić przy uzyciu biblioteki @hello-pangea/dnd (frontend) )
 Serwer udostępnia dedykowany mechanizm do błyskawicznej aktualizacji wybranego pola w bazie (np. statusu zadania po jego przeniesieniu do innej kolumny lub zmiany jego pozycji order_index w obrębie tablicy). Wymaga to minimalnego obciążenia sieci poprzez żądania typu PATCH
 
 

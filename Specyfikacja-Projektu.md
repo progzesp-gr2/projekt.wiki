@@ -53,6 +53,7 @@ W pózniejszych fazach tworzenie sprintów.
 ### Szczegółowy opis frontendu
 
 **Struktura widoków (routing):**
+
 Auth:
 - /login logowania
 - /register rejestracja

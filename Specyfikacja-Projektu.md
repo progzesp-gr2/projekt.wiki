@@ -23,7 +23,8 @@ _Źródła,: https://www.atlassian.com/pl/agile/scrum/sprints, https://www.atlas
 Celem zespołu Frontendu implementacja widzialnych funkcjonalności metodyki Scrum. Całość zrobiona w sposób przejrzysty i intuicyjny.
 
 - Framework: **React**
-- Stylizacja: **Tailwind CSS**
+- Stylizacja: **Tailwind CSS**  + (opcjonalnie CSS/Bootstrap dla elastyczności)
+- Routing: **React Router**
 - Komunikacja z backendem: **REST**
 
 ### Elementy Frontendu związene ze Scrumem:
@@ -51,10 +52,15 @@ W pózniejszych fazach tworzenie sprintów.
 
 ### Szczegółowy opis frontendu
 
-Interfejs został zaprojektowany w modelu jednostronicowym, zapewniając płynne przejścia między kluczowymi modułami systemu.
-- Widok Główny: Centralny punkt operacyjny zespołu. Wykorzystuje tablicę kanbanową do wizualizacji stanu prac w bieżącym Sprincie.
-- Widok Backlogu: Lista priorytetyzowana zadań, służąca do planowania długoterminowego i zarządzania zakresem projektu.
-- Panel Administracyjny: Moduł konfiguracji zespołu, przypisywania ról (Scrum Master, Product Owner, Programmer) oraz definiowania ram czasowych projektu.
+**Struktura widoków (routing):**
+Auth:
+- /login logowania
+- /register rejestracja
+
+Aplikacja główna:
+- /home widok sprintu (tablica Kanban)
+- /backlog – lista wszystkich zadań (backlog)
+- /admin – panel administracyjny projektu
 
 **Wizualizacja Przepływu (Workflow):**
 - Podział na trzy kolumny stanów: Do zrobienia, W trakcie, Ukończone.
@@ -98,9 +104,12 @@ Za pomocą e-maila i hasła.
 ## `Backend Server`
 
 
-Celem warstwy serwerowej (Backend) jest 
-*  zarządzanie logiką biznesową aplikacji, 
-*  zapewnienie integralności danych oraz dostarczanie bezpiecznego interfejsu komunikacyjnego (API) dla aplikacji frontendowej. 
+Celem warstwy serwerowej (Backend) jest:
+* kontrola dostępu (permissions per project)
+* jeden aktywny sprint na projekt
+* zmiany statusów tasków przez PATCH
+* cascade delete (projekt → sprinty → taski)
+
 
 Serwer działa w architekturze "stateless" (bezstanowej).
 
@@ -112,28 +121,32 @@ Technologie i Architektura:
 
 * Format Danych: Komunikacja z frontendem odbywa się wyłącznie za pomocą ustrukturyzowanego formatu JSON.
 
-* Architektura: Decoupled (rozdzielona) – backend i frontend to osobne, niezależne byty, co umożliwia łatwą skalowalność i ewentualne podpięcie aplikacji mobilnej w przyszłości.
+* Autoryzacja za pomocą Json Token ( access i refresh token)
 
 Główne Odpowiedzialności i Logika Biznesowa:
 
 1. Obsługa API (Endpoints):
 Serwer wystawia zestawy końcówek (tzw. endpointów) odpowiadających strukturze bazy danych, z wykorzystaniem standardowych metod HTTP (GET, POST, PUT/PATCH, DELETE):
 
-* /api/projects/ - zarządzanie projektami i ich zespołami.
-* /api/sprints/ - tworzenie i śledzenie iteracji czasowych.
+** Auth **
+* POST /api/auth/login
+* POST /api/auth/register
+* GET /api/auth/me
 
-* /api/tasks/ - zarządzanie backlogiem oraz tablicą zadań.
+** Tasks **
+* GET /api/tasks/
+* POST /api/tasks/
+* PATCH /api/tasks/{id}
+* DELETE /api/tasks/{id} (opcjonalnie)
 
-* /api/comments/ - asynchroniczne dodawanie dyskusji do zadań.
+** Sprints **
+* GET /api/sprints/
+* POST /api/sprints/
 
-2. Automatyzacja i Integralność:
+** Projects **
+* GET /api/projects/
+* POST /api/projects/
 
-    Generowanie Identyfikatorów: Backend automatycznie generuje i przypisuje czytelne identyfikatory zadań na podstawie klucza projektu  
-    (np. połączenie project.key "WEB" z kolejnym numerem zadania daje identyfikator "WEB-12").
-
-    Zarządzanie Stanem: Serwer pilnuje logiki przejść – w danym projekcie może być aktywny tylko jeden sprint w tym samym czasie.
-
-    Kaskadowe Usuwanie: Zgodnie ze strukturą bazy danych, system dba o to, by usunięcie projektu powodowało usunięcie wszystkich przypisanych do niego sprintów, epików i zadań.
 
 3. Autoryzacja i Bezpieczeństwo:
 
